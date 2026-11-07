@@ -50,9 +50,9 @@ const ui = {
   liveLink: { id: "Live", en: "Live", jp: "ライブ" },
 
   skillsIntro: {
-    id: "Dikelompokkan menurut bidang, dengan tingkat berupa kata, bukan angka persen.",
-    en: "Grouped by field, with levels in words, not percentages.",
-    jp: "分野別に整理し、レベルはパーセントではなく言葉で表しています。",
+    id: "Saya membangun website dari sisi frontend maupun backend, terutama dengan Laravel dan JavaScript, dan membuat aplikasi mobile dengan Flutter. Saya memanfaatkan AI untuk membantu pekerjaan, membuat tools yang mempermudah pekerjaan, serta bot WhatsApp, Telegram, dan Discord dengan Python atau JavaScript. Saya juga mengerjakan computer vision dan machine learning, termasuk membangun dan memakai model seperti CNN dan SegFormer, dan membuat otomatisasi untuk pekerjaan yang berulang.",
+    en: "I build websites on both the frontend and backend, mainly with Laravel and JavaScript, and mobile apps with Flutter. I use AI to help with my work, build tools that make work easier, and make WhatsApp, Telegram, and Discord bots with Python or JavaScript. I also work on computer vision and machine learning, including building and using models such as CNN and SegFormer, and automate repetitive work.",
+    jp: "LaravelとJavaScriptを中心に、フロントエンドとバックエンドの両方でウェブサイトを構築し、Flutterでモバイルアプリを作っています。AIを仕事に活用し、作業を楽にするツールや、PythonやJavaScriptによるWhatsApp・Telegram・Discordのボットも作ります。CNNやSegFormerなどのモデルを構築・活用するコンピュータビジョンと機械学習、そして繰り返し作業の自動化にも取り組んでいます。",
   },
   levelAdvanced: { id: "Mahir", en: "Advanced", jp: "上級" },
   levelProficient: { id: "Terampil", en: "Proficient", jp: "中級" },
@@ -183,6 +183,17 @@ const ui = {
   viewAll: { id: "Lihat semua", en: "View all", jp: "すべて見る" },
 
   githubLabel: { id: "GitHub", en: "GitHub", jp: "GitHub" },
+  githubFeaturedTitle: {
+    id: "Proyek Pilihan di GitHub",
+    en: "Selected Projects on GitHub",
+    jp: "GitHubの選定プロジェクト",
+  },
+  githubFeaturedIntro: {
+    id: "Beberapa proyek yang paling mewakili pekerjaan saya, dari daftar repositori publik di GitHub. Daftar lengkapnya ada di halaman semua proyek.",
+    en: "A few projects that best represent my work, from my public GitHub repositories. The complete list is on the all-projects page.",
+    jp: "GitHubの公開リポジトリの中から、私の仕事を最もよく表すプロジェクトの一部です。全一覧は全プロジェクトページにあります。",
+  },
+  backHome: { id: "Kembali ke beranda", en: "Back to home", jp: "ホームに戻る" },
   githubProjectsTitle: {
     id: "Semua Proyek di GitHub",
     en: "All Projects on GitHub",

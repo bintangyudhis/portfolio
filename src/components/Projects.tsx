@@ -30,11 +30,11 @@ export default function Projects({
           intro={t("projectsIntro", locale)}
           action={
             <a
-              href="#github-projects"
+              href="/proyek"
               className="inline-flex shrink-0 items-center gap-1.5 font-mono text-sm font-semibold whitespace-nowrap text-flame transition-opacity hover:opacity-80"
             >
               {t("viewAll", locale)} ({viewAllCount})
-              <ArrowUpRightIcon className="h-4 w-4 rotate-90" />
+              <ArrowUpRightIcon className="h-4 w-4" />
             </a>
           }
         />
