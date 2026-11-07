@@ -544,8 +544,26 @@ export const fallbackContent: PortfolioContent = {
         { name: "Python", level: "proficient" },
         { name: "Machine Learning", level: "exploring" },
         { name: "Computer Vision", level: "exploring" },
+        { name: "CNN", level: "exploring" },
+        { name: "SegFormer", level: "exploring" },
       ],
       sort: 4,
+    },
+    {
+      slug: "bot-otomatisasi",
+      name: { id: "Bot & Otomatisasi", en: "Bots & Automation", jp: "ボットと自動化" },
+      blurb: {
+        id: "Bot untuk WhatsApp, Telegram, dan Discord, serta otomatisasi untuk pekerjaan yang berulang.",
+        en: "Bots for WhatsApp, Telegram, and Discord, plus automation for repetitive work.",
+        jp: "WhatsApp・Telegram・Discord向けボットと、繰り返し作業の自動化。",
+      },
+      skills: [
+        { name: "Bot WhatsApp", level: "proficient" },
+        { name: "Bot Telegram", level: "proficient" },
+        { name: "Bot Discord", level: "proficient" },
+        { name: "Otomatisasi", level: "proficient" },
+      ],
+      sort: 6,
     },
     {
       slug: "tools",
