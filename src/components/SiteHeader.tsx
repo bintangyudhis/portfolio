@@ -33,13 +33,16 @@ export default function SiteHeader({
   githubUrl: string;
   photoUrl?: string;
 }) {
+  // Links point at the homepage sections with an absolute path: the
+  // header also renders on /proyek, where bare "#about" anchors have no
+  // target and the clicks silently did nothing.
   const links = [
-    { href: "#about", label: t("navAbout", locale) },
-    { href: "#experience", label: t("navExperience", locale) },
-    { href: "#projects", label: t("navProjects", locale) },
-    { href: "#publications", label: t("navPublications", locale) },
-    { href: "#skills", label: t("navSkills", locale) },
-    { href: "#contact", label: t("navContact", locale) },
+    { href: "/#about", label: t("navAbout", locale) },
+    { href: "/#experience", label: t("navExperience", locale) },
+    { href: "/#projects", label: t("navProjects", locale) },
+    { href: "/#publications", label: t("navPublications", locale) },
+    { href: "/#skills", label: t("navSkills", locale) },
+    { href: "/#contact", label: t("navContact", locale) },
   ];
 
   const linkCls =
@@ -50,7 +53,7 @@ export default function SiteHeader({
       <div className="relative mx-auto w-full max-w-6xl px-3 min-[400px]:px-4 md:px-8">
         <div className="flex items-center gap-x-1.5 py-3 sm:gap-x-3">
           <Link
-            href="#top"
+            href="/#top"
             aria-label={name}
             className="flex shrink-0 items-center gap-1.5 min-[360px]:gap-2 sm:gap-2.5"
           >

@@ -10,7 +10,7 @@ import { t } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Semua Proyek di GitHub — Bintang Yudhistira",
+  title: "Semua Proyek di GitHub · Bintang Yudhistira",
   description:
     "Setiap repositori publik di GitHub Bintang Yudhistira, dari yang paling baru diperbarui.",
 };

@@ -20,36 +20,51 @@ export const FEATURED_REPOS: string[] = [
 
 const OVERRIDES: Record<string, { displayName: string; description: string }> = {
   "dompetku-web": {
-    displayName: "DompetKu — Pencatat Keuangan Berbasis Web",
+    displayName: "DompetKu: Pencatat Keuangan Berbasis Web",
     description:
       "Website untuk mencatat keuangan pribadi: pemasukan dan pengeluaran per kategori, anggaran bulanan, pemasukan rutin yang tercatat otomatis, serta impor dan ekspor CSV. Data tersimpan per akun dan bisa dibuka dari browser mana pun.",
   },
   animequ: {
-    displayName: "Animequ — Katalog Anime dan Jadwal Tayang",
+    displayName: "Animequ: Katalog Anime dan Jadwal Tayang",
     description:
       "Website informasi anime yang datanya diambil langsung dari AniList: anime yang sedang tayang, peringkat, pencarian per genre, dan halaman detail berisi trailer serta tautan menonton resmi. Untuk judul yang tersedia di Muse Indonesia, videonya bisa diputar langsung di halaman detail.",
   },
   pendekin: {
-    displayName: "Pendekin — Pemendek Tautan dan Analitik Klik",
+    displayName: "Pendekin: Pemendek Tautan dan Analitik Klik",
     description:
       "Layanan pemendek tautan dengan slug yang bisa ditentukan sendiri. Setiap tautan tercatat jumlah kliknya dan ditampilkan di dasbor analitik, lengkap dengan kode QR. Pengguna mendaftar dengan email dan hanya bisa mengelola tautannya sendiri.",
   },
   tulisqu: {
-    displayName: "Tulisqu — Catatan Kuliah, Berkas, dan Tugas Harian",
+    displayName: "Tulisqu: Catatan Kuliah, Berkas, dan Tugas Harian",
     description:
       "Aplikasi produktivitas untuk mahasiswa: catatan yang dikelompokkan per mata kuliah, lampiran berkas seperti PDF dan presentasi, tautan referensi yang disimpan beserta judul halamannya, dan daftar tugas harian. Berjalan sebagai aplikasi web yang datanya tersimpan di server.",
   },
   "topi-surya-iot": {
-    displayName: "Topi Surya IoT — Kipas Topi Bertenaga Panel Surya",
+    displayName: "Topi Surya IoT: Kipas Topi Bertenaga Panel Surya",
     description:
       "Sistem IoT untuk kipas topi bertenaga panel surya. Dasbor web menampilkan telemetri dari ESP32 secara berkala, menyediakan kendali kipas, dan menyimpan riwayat pengukuran. Repo ini juga berisi firmware ESP32 dan simulator untuk mencoba alur datanya tanpa perangkat asli.",
   },
   "dompetku-app": {
-    displayName: "DompetKu Mobile — Aplikasi Android Flutter",
+    displayName: "DompetKu Mobile: Aplikasi Android Flutter",
     description:
       "Aplikasi Android pendamping DompetKu versi web, dibangun dengan Flutter. Pengguna masuk dengan akun yang sama dan data keuangannya tersambung ke API DompetKu web, jadi catatan di aplikasi dan di web adalah data yang sama.",
   },
 };
+
+/**
+ * Turn a raw GitHub repo slug into a readable display name: kebab-case
+ * and snake_case become spaced, capitalized words ("gaiden-pos" becomes
+ * "Gaiden Pos"). Yudhis asked on 2026-12-03 that project names on the
+ * site never show the slug's dashes. Only the display changes; the repo
+ * name and its URL stay exactly as they are on GitHub.
+ */
+export function humanizeRepoName(name: string): string {
+  return name
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
 
 /** Display name and description for one repo, curated when available. */
 export function curatedRepo(repo: GithubRepo): {
@@ -59,7 +74,7 @@ export function curatedRepo(repo: GithubRepo): {
   const o = OVERRIDES[repo.name];
   return o
     ? { name: o.displayName, description: o.description }
-    : { name: repo.name, description: repo.description };
+    : { name: humanizeRepoName(repo.name), description: repo.description };
 }
 
 /** The featured subset of a repo list, in curated order. */

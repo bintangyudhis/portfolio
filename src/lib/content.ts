@@ -335,9 +335,9 @@ export const fallbackContent: PortfolioContent = {
         jp: "情報工学 学士課程",
       },
       description: {
-        id: "Menempuh studi Informatika dengan fokus pada rekayasa perangkat lunak, algoritma, dan basis data. Di luar kuliah, saya membangun proyek nyata: platform SaaS, aplikasi mobile, sampai layanan web yang dipakai publik, dan sedang mendalami machine learning dan computer vision.",
-        en: "Studying Informatics with a focus on software engineering, algorithms, and databases. Alongside coursework I build real projects: SaaS platforms, mobile apps, and public web services, and I'm currently exploring machine learning and computer vision.",
-        jp: "ソフトウェア工学、アルゴリズム、データベースを中心に情報学を学んでいます。授業と並行して、SaaSプラットフォーム、モバイルアプリ、公開Webサービスなど実践的なプロジェクトを開発し、機械学習とコンピュータビジョンも探求しています。",
+        id: "Menempuh studi Informatika dengan fokus pada rekayasa perangkat lunak, algoritma, dan basis data. Di luar kuliah, saya membangun proyek nyata: website, aplikasi mobile, bot, dan otomatisasi, dan sedang mendalami machine learning dan computer vision.",
+        en: "Studying Informatics with a focus on software engineering, algorithms, and databases. Outside of class I build real projects: websites, mobile apps, bots, and automation, and I am currently exploring machine learning and computer vision.",
+        jp: "ソフトウェア工学、アルゴリズム、データベースを中心に情報学を学んでいます。授業以外では、ウェブサイト、モバイルアプリ、ボット、自動化など実際のプロジェクトを作り、機械学習とコンピュータビジョンを学んでいます。",
       },
       sort: 8,
     },
@@ -625,7 +625,7 @@ export const fallbackContent: PortfolioContent = {
     {
       slug: "sentimen-mytelu-svm",
       title:
-        "Sentiment Analysis of the My TelU Application Using the Support Vector Machine (SVM) Algorithm",
+        "Semantic Segmentation of Road Damage Using SegFormer on Digital Images",
       venue: "",
       sort: 3,
     },

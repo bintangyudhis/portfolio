@@ -1,3 +1,4 @@
+import Link from "next/link";
 import LogoMark from "./Logo";
 import { t, type Locale } from "@/lib/i18n";
 import type { ProfileContent } from "@/lib/content";
@@ -67,12 +68,12 @@ export default function SiteFooter({
           <p className="text-sm text-faded">
             © {year} {profile.name}
           </p>
-          <a
-            href="#top"
+          <Link
+            href="/#top"
             className="text-sm whitespace-nowrap text-faded transition-colors hover:text-ink md:ml-auto"
           >
             {t("backToTop", locale)}
-          </a>
+          </Link>
         </div>
       </div>
     </footer>
