@@ -86,7 +86,7 @@ export default function GithubGraph({
 
   return (
     <section>
-      <div className="w-full px-5 pt-6 pb-14 md:px-8 md:pb-20">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-6 pb-14 md:px-8 md:pb-20">
         <div className="rounded-3xl border border-line bg-panel p-6 shadow-card md:p-8">
           <div className="flex flex-wrap items-start gap-4">
             <div>
