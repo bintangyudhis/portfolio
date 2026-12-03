@@ -99,6 +99,7 @@ export interface PublicationItem {
   venue: string;
   year?: number;
   url?: string;
+  pdfUrl?: string;
   sort: number;
 }
 

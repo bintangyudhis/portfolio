@@ -14,6 +14,7 @@ import {
   btnSmall,
   type SaveState,
 } from "@/components/admin/ui";
+import CvUpload from "@/components/admin/CvUpload";
 
 const blank = (): PublicationItem => ({
   slug: "",
@@ -183,6 +184,13 @@ export default function PublikasiPage() {
               onChange={(v) => set("url", v || undefined)}
             />
           </div>
+          <CvUpload
+            label="Berkas PDF (opsional)"
+            value={editing.pdfUrl ?? ""}
+            onChange={(url) => set("pdfUrl", url || undefined)}
+            purpose="publication-pdf"
+            removeText="Hapus PDF"
+          />
           <div className="flex items-center gap-3 pt-1">
             <button type="submit" className={btnPrimary} disabled={save.kind === "saving"}>
               Simpan

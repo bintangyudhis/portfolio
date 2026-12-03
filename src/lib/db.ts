@@ -126,6 +126,7 @@ function mapPublications(rows: Row[]): PublicationItem[] {
     venue: r.venue ?? "",
     year: typeof r.year === "number" ? r.year : undefined,
     url: r.url ?? undefined,
+    pdfUrl: r.pdf_url ?? undefined,
     sort: r.sort,
   }));
 }

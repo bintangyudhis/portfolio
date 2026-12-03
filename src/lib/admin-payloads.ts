@@ -89,6 +89,7 @@ export function parsePublication(body: unknown, slugOverride?: string): Publicat
     venue: optString(body.venue, 300) ?? "",
     year: year === null ? undefined : year,
     url: optString(body.url, 1000) ?? undefined,
+    pdfUrl: optString(body.pdfUrl, 1000) ?? undefined,
     sort,
   };
 }

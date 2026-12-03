@@ -31,18 +31,29 @@ export async function POST(req: NextRequest) {
   }
 
   // CV uploads are special-cased: PDF only, larger cap, stored under cv/.
+  // Publication PDFs follow the same rules under the publikasi/ prefix.
   // Everything else keeps the original image rules.
   const purpose = form?.get("purpose");
   const isCv = purpose === "cv" || purpose === "cv-en";
+  const isPublicationPdf = purpose === "publication-pdf";
   let path: string;
-  if (isCv) {
+  if (isCv || isPublicationPdf) {
     if (file.type !== "application/pdf") {
-      return badRequest("Format tidak didukung. Gunakan berkas PDF untuk CV.");
+      return badRequest(
+        isCv
+          ? "Format tidak didukung. Gunakan berkas PDF untuk CV."
+          : "Format tidak didukung. Gunakan berkas PDF untuk publikasi."
+      );
     }
     if (file.size === 0 || file.size > CV_MAX_BYTES) {
-      return badRequest("Ukuran CV harus antara 1 byte dan 10 MB.");
+      return badRequest(
+        isCv
+          ? "Ukuran CV harus antara 1 byte dan 10 MB."
+          : "Ukuran PDF harus antara 1 byte dan 10 MB."
+      );
     }
-    path = `cv/${Date.now()}-${slugify(file.name)}.pdf`;
+    const prefix = isCv ? "cv" : "publikasi";
+    path = `${prefix}/${Date.now()}-${slugify(file.name)}.pdf`;
   } else {
     const ext = TYPES[file.type];
     if (!ext) {

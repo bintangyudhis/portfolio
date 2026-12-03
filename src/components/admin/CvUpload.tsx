@@ -1,8 +1,10 @@
 "use client";
 
-// CV picker for the CMS: shows the current PDF link and uploads a new
-// file through /api/admin/upload with purpose "cv" (PDF only, 10 MB cap,
-// stored under the cv/ prefix of the portfolio-media bucket).
+// PDF picker for the CMS: shows the current PDF link and uploads a new
+// file through /api/admin/upload with the given purpose (default "cv":
+// PDF only, 10 MB cap, stored under the cv/ prefix of the
+// portfolio-media bucket; publications reuse it with purpose
+// "publication-pdf" and their own prefix).
 
 import { useRef, useState } from "react";
 import { btnSmall, inputCls, labelCls } from "./ui";
@@ -12,11 +14,13 @@ export default function CvUpload({
   value,
   onChange,
   purpose = "cv",
+  removeText = "Hapus CV",
 }: {
   label: string;
   value: string;
   onChange: (url: string) => void;
   purpose?: string;
+  removeText?: string;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -79,7 +83,7 @@ export default function CvUpload({
           </button>
           {value && (
             <button type="button" className={btnSmall} onClick={() => onChange("")}>
-              Hapus CV
+              {removeText}
             </button>
           )}
           <span className="text-xs text-faded">PDF, maks 10 MB.</span>

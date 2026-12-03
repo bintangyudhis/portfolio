@@ -180,6 +180,7 @@ export function rowToPublication(r: Row): PublicationItem {
     venue: r.venue ?? "",
     year: typeof r.year === "number" ? r.year : undefined,
     url: r.url ?? undefined,
+    pdfUrl: r.pdf_url ?? undefined,
     sort: r.sort,
   };
 }
@@ -191,6 +192,7 @@ export function publicationToRow(p: PublicationItem): Row {
     venue: p.venue,
     year: p.year ?? null,
     url: p.url ?? null,
+    pdf_url: p.pdfUrl ?? null,
     sort: p.sort,
     updated_at: new Date().toISOString(),
   };
