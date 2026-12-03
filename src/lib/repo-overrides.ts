@@ -26,10 +26,14 @@ function mapRow(r: Row): RepoOverride {
   };
 }
 
-// Small in-process cache, same pattern and TTL as the content cache in
-// ./db.ts; the admin API invalidates it after every write.
+// Small in-process cache; the admin API invalidates it after every
+// write. The TTL is deliberately short (30s, unlike the 5-minute
+// content cache in ./db.ts): this table is one tiny SELECT, and a
+// short TTL guarantees an admin edit shows on the public pages within
+// half a minute even when the invalidation lands in a different
+// server module instance than the page render.
 let cache: { at: number; data: RepoOverrides | null } | null = null;
-const CACHE_MS = 300_000;
+const CACHE_MS = 30_000;
 
 /** Drop the in-process overrides cache (called by the admin API after a write). */
 export function invalidateRepoOverridesCache(): void {
