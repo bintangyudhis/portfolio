@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/admin/profil", label: "Profil" },
   { href: "/admin/pengalaman", label: "Pengalaman" },
   { href: "/admin/proyek", label: "Proyek" },
+  { href: "/admin/repo-github", label: "Repo GitHub" },
   { href: "/admin/keahlian", label: "Keahlian" },
   { href: "/admin/sertifikasi", label: "Sertifikasi" },
   { href: "/admin/publikasi", label: "Publikasi" },

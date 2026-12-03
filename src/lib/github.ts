@@ -7,6 +7,9 @@
 // Note: the Search API is used for issues/PRs only; commit search is
 // deliberately avoided because its index fluctuates wildly.
 
+import { getRepoOverrides } from "./repo-overrides";
+import type { RepoOverrides } from "./repo-curation";
+
 const USERNAME = "bintangyudhis";
 const PROFILE_REPO = "bintangyudhis";
 
@@ -18,11 +21,19 @@ export interface GithubRepo {
   stars: number;
   /** ISO timestamp of the last update (shown in the row). */
   updatedAt: string;
+  /** Cover image from the admin override table, when one is set. */
+  imageUrl?: string | null;
 }
 
 export interface GithubData {
   /** Display-ready repos, or null when the API could not be reached. */
   repos: GithubRepo[] | null;
+  /**
+   * Admin presentation overrides keyed by repo name, or null when the
+   * overrides table could not be read (callers then use the code
+   * curation alone, exactly as before the table existed).
+   */
+  repoOverrides: RepoOverrides | null;
   /** Sum of stars over every fetched repo (null when unknown). */
   totalStars: number | null;
   /** Sum of forks over every fetched repo (null when unknown). */
@@ -111,6 +122,7 @@ export async function getGithubData(): Promise<GithubData> {
   if (!rawRepos) {
     return {
       repos: null,
+      repoOverrides: null,
       totalStars: null,
       totalForks: null,
       topLanguages: null,
@@ -134,6 +146,10 @@ export async function getGithubData(): Promise<GithubData> {
     .slice(0, 3)
     .map(([language]) => language);
 
+  // Presentation overrides from the admin CMS (null when the table is
+  // unreadable: the repos then render from GitHub + code curation).
+  const repoOverrides = await getRepoOverrides();
+
   const repos = rawRepos
     .filter((r) => r.name !== PROFILE_REPO)
     .filter((r) => !r.fork || r.stargazers_count > 0 || Boolean(r.description))
@@ -145,10 +161,12 @@ export async function getGithubData(): Promise<GithubData> {
       language: r.language,
       stars: r.stargazers_count,
       updatedAt: r.updated_at,
+      imageUrl: repoOverrides?.[r.name]?.imageUrl ?? null,
     }));
 
   return {
     repos,
+    repoOverrides,
     totalStars,
     totalForks,
     topLanguages,

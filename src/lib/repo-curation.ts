@@ -13,6 +13,12 @@ import type { GithubRepo } from "./github";
  * GitHub profile, in pin order (his instruction on 2026-12-03). It is
  * a snapshot: GitHub exposes pins only through the authenticated
  * GraphQL API, so this list is updated by hand when his pins change.
+ *
+ * Since 2026-12-04 the admin CMS can override all of this per repo
+ * (portfolio_repo_overrides, read by ./repo-overrides.ts): display
+ * name, description, cover image, featured flag and order. This file
+ * is the fallback that keeps the site identical when the table is
+ * empty or unreachable.
  */
 export const FEATURED_REPOS: string[] = [
   "menu-digital-saas",
@@ -91,20 +97,76 @@ export function humanizeRepoName(name: string): string {
     .join(" ");
 }
 
-/** Display name and description for one repo, curated when available. */
-export function curatedRepo(repo: GithubRepo): {
+/**
+ * One row of the portfolio_repo_overrides table: the admin-editable
+ * presentation of a single GitHub repo. Every field is optional in
+ * effect — a null display name or description falls back to the code
+ * curation below, then to the raw GitHub data.
+ */
+export interface RepoOverride {
+  displayName: string | null;
+  description: string | null;
+  imageUrl: string | null;
+  featured: boolean;
+  sort: number | null;
+}
+
+export type RepoOverrides = Record<string, RepoOverride>;
+
+/**
+ * Display name and description for one repo. An admin override wins
+ * field by field; without one the code curation applies, and without
+ * that the repo renders from its GitHub name and description.
+ */
+export function curatedRepo(
+  repo: GithubRepo,
+  override?: RepoOverride
+): {
   name: string;
   description: string | null;
 } {
   const o = OVERRIDES[repo.name];
-  return o
-    ? { name: o.displayName, description: o.description }
-    : { name: humanizeRepoName(repo.name), description: repo.description };
+  return {
+    name: override?.displayName ?? o?.displayName ?? humanizeRepoName(repo.name),
+    description:
+      override?.description ?? o?.description ?? repo.description,
+  };
 }
 
-/** The featured subset of a repo list, in curated order. */
-export function featuredRepos(repos: GithubRepo[]): GithubRepo[] {
+/** Cover image for one repo: only ever set by an admin override. */
+export function repoImageUrl(
+  repo: GithubRepo,
+  override?: RepoOverride
+): string | null {
+  return override?.imageUrl ?? repo.imageUrl ?? null;
+}
+
+/**
+ * The featured subset of a repo list. When the overrides table gave
+ * at least one repo the featured flag, those repos win, ordered by
+ * their override sort (unset sorts last, code order breaks ties).
+ * With no featured override at all — an empty or unreadable table —
+ * the code list above decides, so the homepage never depends on the
+ * table existing.
+ */
+export function featuredRepos(
+  repos: GithubRepo[],
+  overrides?: RepoOverrides | null
+): GithubRepo[] {
   const byName = new Map(repos.map((r) => [r.name, r]));
+  if (overrides) {
+    const flagged = Object.entries(overrides)
+      .filter(([, o]) => o.featured)
+      .sort((a, b) => {
+        const sa = a[1].sort ?? Number.MAX_SAFE_INTEGER;
+        const sb = b[1].sort ?? Number.MAX_SAFE_INTEGER;
+        if (sa !== sb) return sa - sb;
+        return FEATURED_REPOS.indexOf(a[0]) - FEATURED_REPOS.indexOf(b[0]);
+      })
+      .map(([name]) => byName.get(name))
+      .filter((r): r is GithubRepo => Boolean(r));
+    if (flagged.length > 0) return flagged;
+  }
   return FEATURED_REPOS.map((n) => byName.get(n)).filter(
     (r): r is GithubRepo => Boolean(r)
   );

@@ -11,10 +11,13 @@ export default function ImageUpload({
   label,
   value,
   onChange,
+  purpose,
 }: {
   label: string;
   value: string;
   onChange: (url: string) => void;
+  /** Optional upload purpose (e.g. "repo-image" stores under repo/). */
+  purpose?: string;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -26,6 +29,7 @@ export default function ImageUpload({
     try {
       const form = new FormData();
       form.append("file", file);
+      if (purpose) form.append("purpose", purpose);
       const res = await fetch("/api/admin/upload", { method: "POST", body: form });
       const data: unknown = await res.json().catch(() => null);
       if (!res.ok) {

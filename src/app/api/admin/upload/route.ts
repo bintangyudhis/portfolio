@@ -57,12 +57,14 @@ export async function POST(req: NextRequest) {
   } else {
     const ext = TYPES[file.type];
     if (!ext) {
-      return badRequest("Format tidak didukung — gunakan PNG, JPG, WebP, atau GIF.");
+      return badRequest("Format tidak didukung: gunakan PNG, JPG, WebP, atau GIF.");
     }
     if (file.size === 0 || file.size > MAX_BYTES) {
       return badRequest("Ukuran berkas harus antara 1 byte dan 5 MB.");
     }
-    path = `${Date.now()}-${slugify(file.name)}.${ext}`;
+    // Repo cover images follow the image rules under their own prefix.
+    const prefix = purpose === "repo-image" ? "repo/" : "";
+    path = `${prefix}${Date.now()}-${slugify(file.name)}.${ext}`;
   }
 
   const bytes = await file.arrayBuffer();

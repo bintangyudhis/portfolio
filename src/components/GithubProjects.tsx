@@ -25,7 +25,9 @@ export default function GithubProjects({
   fallbackProjects: ProjectItem[];
 }) {
   const total = data.repos?.length ?? fallbackProjects.length;
-  const featured = data.repos ? featuredRepos(data.repos) : null;
+  const featured = data.repos
+    ? featuredRepos(data.repos, data.repoOverrides)
+    : null;
 
   return (
     <section id="github-projects" className="scroll-mt-24">
@@ -38,7 +40,11 @@ export default function GithubProjects({
 
         <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-panel shadow-card">
           {featured ? (
-            <RepoList repos={featured} locale={locale} />
+            <RepoList
+              repos={featured}
+              locale={locale}
+              overrides={data.repoOverrides}
+            />
           ) : (
             <FallbackRepoList
               projects={fallbackProjects.slice(0, 6)}

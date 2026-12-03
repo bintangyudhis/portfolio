@@ -47,7 +47,11 @@ export default async function ProyekPage() {
 
         <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-panel shadow-card">
           {github.repos ? (
-            <RepoList repos={github.repos} locale={locale} />
+            <RepoList
+              repos={github.repos}
+              locale={locale}
+              overrides={github.repoOverrides}
+            />
           ) : (
             <FallbackRepoList projects={content.projects} locale={locale} />
           )}
