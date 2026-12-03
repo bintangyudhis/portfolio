@@ -8,17 +8,42 @@ import type { GithubRepo } from "./github";
  * names not simply copy the repo slug and that descriptions be
  * fleshed out, in plain words). Everything not listed here keeps its
  * GitHub name and description untouched.
+ *
+ * The featured list mirrors the repositories pinned on Yudhis's
+ * GitHub profile, in pin order (his instruction on 2026-12-03). It is
+ * a snapshot: GitHub exposes pins only through the authenticated
+ * GraphQL API, so this list is updated by hand when his pins change.
  */
 export const FEATURED_REPOS: string[] = [
-  "dompetku-web",
+  "menu-digital-saas",
+  "flutter-frontend-laundry",
+  "laravel-backend-laundry",
   "animequ",
-  "pendekin",
+  "portfolio",
   "tulisqu",
-  "topi-surya-iot",
-  "dompetku-app",
 ];
 
 const OVERRIDES: Record<string, { displayName: string; description: string }> = {
+  "menu-digital-saas": {
+    displayName: "Menu Digital SaaS: Menu Digital untuk Banyak Toko",
+    description:
+      "SaaS menu digital untuk banyak toko, dibangun dengan Laravel 12. Setiap toko mengelola daftar menunya sendiri di dalam satu platform yang sama.",
+  },
+  "flutter-frontend-laundry": {
+    displayName: "Frontend Laundry: Aplikasi Laundry Berbasis Flutter",
+    description:
+      "Sisi depan aplikasi laundry yang dibangun dengan Flutter, terhubung ke backend Laravel pendampingnya lewat API.",
+  },
+  "laravel-backend-laundry": {
+    displayName: "Backend Laundry: API Laundry Berbasis Laravel",
+    description:
+      "Sisi server aplikasi laundry berbasis Laravel: menyediakan API dan mengelola data untuk aplikasi Flutter pendampingnya.",
+  },
+  portfolio: {
+    displayName: "Portofolio: Website Portofolio dengan CMS Admin",
+    description:
+      "Website portofolio ini sendiri, dibangun dengan Next.js, Tailwind CSS, dan Supabase. Isinya dikelola lewat CMS admin: profil, pengalaman, proyek, keahlian, sertifikasi, dan publikasi.",
+  },
   "dompetku-web": {
     displayName: "DompetKu: Pencatat Keuangan Berbasis Web",
     description:
